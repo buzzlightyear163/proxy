@@ -109,3 +109,4 @@ body.docs .navl a.on{color:var(--ink)}
 .eqd{margin-top:22px;padding:20px 22px;border:1px solid rgba(var(--l),.11);border-radius:11px;background:linear-gradient(180deg,var(--w1),var(--w2));font:500 18px/1.5 var(--mono);color:var(--ink)}
 .eqd em{font-style:normal;color:var(--mint)}
 .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font:11.5px var(--mono);border:1px solid var(--line2);color:var(--ink3);white-space:nowrap}
+.eqd sub{font-size:.6em;color:var(--ink2);margin-left:1px}
