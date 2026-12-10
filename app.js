@@ -86,15 +86,18 @@ async function loadJup(){const mints=[...Object.values(ST).map(s=>s.mint),...PP.
   render()}catch(e){}}
 // History, two calls at a time. Failed calls are retried after 20 s, twice.
 let loading=false;
-async function loadSeries(){if(loading)return;loading=true;
+async function loadSeries(onlyMissing){if(loading)return;loading=true;
  const need=[];const seen=new Set();
  for(const p of pairs){if(!gate(p))continue;const s=ST[p.stock];
   if(!seen.has("S:"+p.stock)){seen.add("S:"+p.stock);need.push(["S:"+p.stock,s.pool,s.mint])}
   need.push(["M:"+p.meme,p.pool,p.mint])}
+ if(onlyMissing)for(let i=need.length-1;i>=0;i--)if(raw[need[i][0]])need.splice(i,1);
  const tryOne=async([k,pool,mint])=>{for(let a=0;a<3;a++){try{const r=await fetch(`${API}/api/ohlcv?pool=${pool}&token=${mint}`);if(r.ok){const j=await r.json();if(j&&j.l&&j.l.length){raw[k]=j.l;sched();return}}}catch(e){}
-   if(a<2)await new Promise(r=>setTimeout(r,20000))}};
+   if(a<2)await new Promise(r=>setTimeout(r,15000))}};
  const q=need.slice();const run=async()=>{while(q.length){await tryOne(q.shift());await new Promise(r=>setTimeout(r,250))}};
- await Promise.all([run(),run()]);seriesAt=Date.now();loading=false;compute()}
+ await Promise.all([run(),run()]);seriesAt=Date.now();loading=false;compute();
+ // GeckoTerminal turns calls away when they come too fast; pick up whatever is still missing a minute later.
+ if(need.some(n=>!raw[n[0]]))setTimeout(()=>loadSeries(true),60000)}
 let st=0;const sched=()=>{clearTimeout(st);st=setTimeout(compute,400)};
 
 // ---------- rendering
@@ -118,7 +121,7 @@ function render(){
  const nf=S.filter(p=>p.ps&&p.pm).slice(0,5),key=nf.map(p=>p.meme+p.score).join();
  if(key!==lastFocusKey){const keep=focus[cur]&&nf.findIndex(p=>p===focus[cur]);focus=nf;lastFocusKey=key;show(keep>=0?keep:0,true)}
  renderBoard(S);renderLog();renderTable(L);renderFunnel(L,S);
- const tab=$("[data-tabat]");if(tab){if(liveScored&&dexAt){const d=new Date(dexAt);tab.textContent=`Updated ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`}
+ const tab=$("[data-tabat]");if(tab){if(liveScored&&dexAt){const d=new Date(dexAt),left=L.filter(p=>p.src!=="live").length;tab.textContent=`Updated ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`+(left?` · ${left} still loading`:"")}
   else if(SNAP.asOf){const d=new Date(SNAP.asOf*1000);tab.textContent=`Saved ${d.getUTCDate()} ${d.toLocaleString("en-US",{month:"short",timeZone:"UTC"})} ${hhmm(SNAP.asOf)} UTC · loading live`}}}
 
 const Lq=k=>$(`[data-l="${k}"]`);
