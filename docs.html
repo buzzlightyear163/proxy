@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — PROXY</title>
+<meta name="description" content="How PROXY pairs memes about real companies with their tokenized stocks on Solana, and how the follow score, the lag and the status are worked out.">
+<meta name="theme-color" content="#060b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PROXY docs: the pairs, the follow score and the lag">
+<meta property="og:description" content="How PROXY pairs memes about real companies with their tokenized stocks on Solana, and how the follow score and the lag are worked out.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.jpg">
+<link rel="apple-touch-icon" href="brand/proxy-pfp.jpg">
+<link rel="icon" href="brand/proxy-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/></linearGradient>
+<linearGradient id="pmB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--k3)"/><stop offset=".55" style="stop-color:var(--k4)"/><stop offset="1" style="stop-color:var(--k5)"/></linearGradient>
+<symbol id="pmark" viewBox="10 8 76 86"><path d="M16 20L38 12V90H16Z" fill="url(#pmA)"/><path d="M44 12H57A26 26 0 0 1 57 64H44V48H57A10 10 0 0 0 57 28H44Z" fill="url(#pmB)"/></symbol>
+</defs></svg>
+<div class="page">
+<header class="top" data-top>
+ <div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="PROXY home"><svg class="pm" aria-hidden="true"><use href="#pmark"/></svg><span>PROXY</span></a>
+  <nav class="navl" aria-label="Sections"><a href="index.html#table">Live table</a><a href="index.html#method">The method</a><a href="index.html#lags">Lag log</a><a href="index.html#how">How it works</a><a href="docs.html" class="on" aria-current="page">Docs</a></nav>
+  <div class="nr"><a class="xbtn" href="https://x.com" data-xlink hidden target="_blank" rel="noopener" aria-label="PROXY on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><span class="livepill"><i class="ld"></i><span>Live</span><span class="clock" data-clock></span></span><a class="bbuy" href="https://pump.fun" data-buy target="_blank" rel="noopener">Buy $PROXY<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+ </div>
+</header>
+
+<div class="wrap dgrid">
+ <aside class="dside" aria-label="Docs sections"><div class="dsl">Docs</div><nav data-dnav><a href="#overview" class="on"><i>01</i>Overview</a><a href="#pairs"><i>02</i>The pairs</a><a href="#score"><i>03</i>Follow score</a><a href="#lag"><i>04</i>Lag and status</a><a href="#data"><i>05</i>Data</a><a href="#coming"><i>06</i>Coming</a><a href="#limits"><i>07</i>Limits</a><a href="#faq"><i>08</i>FAQ</a><a href="#contract"><i>09</i>Contract</a></nav>
+  <a class="dback" href="index.html">Back to the live table <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></aside>
+ <main class="dmain">
+  <section id="overview" class="dhero">
+   <div class="dpill"><svg class="pm" aria-hidden="true"><use href="#pmark"/></svg><span>PROXY docs</span><i class="vs"></i><span class="m">v1</span></div>
+   <h1>How PROXY <em>works.</em></h1>
+   <p class="dlede">Memes about real companies trade on Solana right next to those companies’ tokenized stocks. PROXY puts each meme next to its stock and measures, every 15 minutes, how closely the meme follows: in the same direction, at the same time, or later. Later is the interesting part.</p>
+   <div class="dfacts">
+    <div><small>Stocks</small><b>Tokenized on Solana</b><span>xStocks and Backpack Securities tokens, priced live by Jupiter.</span></div>
+    <div><small>Memes</small><b>Handpicked, real volume</b><span>About the company, with at least $25K traded in 24 h and $10K of liquidity.</span></div>
+    <div><small>Score</small><b>Follow score, 0 to 100</b><span>How closely the meme’s hourly moves track the stock over 24 hours and 7 days.</span></div>
+    <div><small>Lag</small><b>0 to 120 minutes</b><span>How long the meme takes to answer a stock move. The gap is the trade.</span></div>
+   </div>
+   <div class="hca dca" data-hca hidden><span class="k">CA</span><code data-cav></code><button type="button" data-copy aria-label="Copy contract address"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.6c0-.9-.7-1.6-1.6-1.6H3.6C2.7 2 2 2.7 2 3.6v5.3c0 .9.7 1.6 1.6 1.6h1.9"/></svg><span>Copy</span></button></div>
+  </section>
+
+  <section id="pairs" class="dsec"><div class="dh"><i>02</i><h2>The pairs</h2></div>
+   <p>A pair is one tokenized stock and one meme about that company. Every meme on the list was found by searching DexScreener for the company’s name, its products and the people who run it, and was checked by hand.</p>
+   <div class="dtab" role="table">
+    <div class="tr th" role="row"><span role="columnheader">Rule</span><span role="columnheader">Setting</span><span role="columnheader">Why</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>About the company</b><span role="cell" class="mono">Name, product or people</span><span role="cell">Claude memes go with Anthropic, Grok and Elon memes with SpaceX, which owns xAI.</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Real volume</b><span role="cell" class="mono">$25K / 24 h, $10K liquidity</span><span role="cell">Below that, a single wallet sets the price and the score means nothing.</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Off the curve</b><span role="cell" class="mono">Graduated, in a pool</span><span role="cell">Coins still on a bonding curve have no price history to score.</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>A stock on Solana</b><span role="cell" class="mono">xStocks or Backpack</span><span role="cell">The stock’s most-traded USDC pool is the price PROXY compares against.</span></div>
+   </div>
+   <p>The volume check runs live. A meme drops off the table the moment it falls under the bar, and comes back when it clears it again.</p>
+   <div class="dpairs" data-dpairs></div>
+  </section>
+
+  <section id="score" class="dsec"><div class="dh"><i>03</i><h2>The follow score</h2></div>
+   <p>The follow score answers one question: when the stock moves, does the meme move with it? It runs from 0 to 100.</p>
+   <div class="eqd">Follow score = 100 × (0.6 × <em>r</em>₂₄ₕ + 0.4 × <em>r</em>₇d)</div>
+   <ol class="steps">
+    <li><b>Line up the prices.</b><span>Both prices go on the same 15-minute timeline. Where a coin didn’t trade, its last price carries over.</span></li>
+    <li><b>Turn them into hourly moves.</b><span>Each hour becomes one move per coin: how much the stock moved, and how much the meme moved, shifted by the meme’s lag.</span></li>
+    <li><b>Correlate.</b><span><em style="font-style:normal">r</em> is the correlation between the two sets of hourly moves: 24 of them for the last day, 168 for the last week. 1 means they move as one, 0 means no link.</span></li>
+    <li><b>Weigh and scale.</b><span>The last day counts for 60%, the week for 40%. Anything below zero counts as zero. The result times 100 is the score.</span></li>
+   </ol>
+   <div class="note"><b>Memes that trade against the stock itself</b><p>Some memes are paired in the stock token, not in SOL. Their dollar price moves with the stock on its own, with nobody trading the meme. PROXY takes that automatic part out first and scores only what the meme did by itself. Those pairs are marked “paired in” on the table.</p></div>
+   <p>Memes are noisy, so honest scores are often low. A 30 is a real link. A 60 is rare.</p>
+  </section>
+
+  <section id="lag" class="dsec"><div class="dh"><i>04</i><h2>Lag and status</h2></div>
+   <p>To find the lag, PROXY shifts the meme 0, 15, 30 and up to 120 minutes behind the stock and checks where the two line up best, using the last 24 hours of 15-minute moves. A lag only counts when it beats no lag by a clear margin, so noise doesn’t turn into a lag.</p>
+   <div class="dtab" role="table">
+    <div class="tr th" role="row"><span role="columnheader">Status</span><span role="columnheader">When</span><span role="columnheader">What it means</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Following</b><span role="cell" class="mono">Score 20+, lag under 30 min</span><span role="cell">The meme moves with its stock, about when the stock moves.</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Lagging</b><span role="cell" class="mono">Score 20+, lag 30 min+</span><span role="cell">The meme follows, but late. The stock has already moved when the meme starts.</span></div>
+    <div class="tr" role="row"><b role="cell"><i class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>Decoupled</b><span role="cell" class="mono">Score under 20</span><span role="cell">The meme trades on its own. The link to the stock is gone, for now.</span></div>
+   </div>
+   <p>The lag log on the main page lists every hour in the last day a stock moved 0.75% or more, next to what its meme did over the same hour, shifted by the lag.</p>
+  </section>
+
+  <section id="data" class="dsec"><div class="dh"><i>05</i><h2>The data</h2></div>
+   <ul class="dlist">
+    <li><b>Stock prices: Jupiter.</b> Price and 24-hour change for every tokenized stock, from Jupiter’s free Tokens API, every 30 seconds.</li>
+    <li><b>Meme prices: DexScreener.</b> Price, 24-hour change, volume, liquidity and market cap for every meme’s pool, every 30 seconds.</li>
+    <li><b>Price history: GeckoTerminal.</b> 15-minute candles, about ten days back, for both sides of every pair. They refresh every 15 minutes through a small cache, because GeckoTerminal’s free API only takes a few calls a minute.</li>
+    <li><b>Nothing typed in by hand.</b> Scores, lags and statuses are worked out in your browser from that data. The list of pairs is the only thing PROXY chooses.</li>
+   </ul>
+  </section>
+
+  <section id="coming" class="dsec"><div class="dh"><i>06</i><h2>Coming</h2></div>
+   <div class="note"><b>Not live yet</b><p>The two features below are being built. Until they ship, the pair list is handpicked and the table is the alert.</p></div>
+   <div class="dcards">
+    <div><small>Coming</small><code>AI pair finder</code><p>Scans new launches for memes about listed companies and adds them to the list once they show real volume.</p></div>
+    <div><small>Coming</small><code>Lag alerts</code><p>A ping the moment a pair starts lagging, so you see the gap while it’s still open.</p></div>
+   </div>
+  </section>
+
+  <section id="limits" class="dsec"><div class="dh"><i>07</i><h2>Limits</h2></div>
+   <ul class="dlist plain">
+    <li>It doesn’t predict price. A high follow score says the meme has moved with the stock, not that it will.</li>
+    <li>Correlation isn’t cause. A meme can move with its stock because the whole market moved.</li>
+    <li>The 24-hour part rests on 24 hourly moves, so scores jump around. The 7-day part steadies them.</li>
+    <li>Tokenized stocks trade around the clock, but the real stock only moves in US market hours. Nights and weekends give little to follow, so lags show up mostly during the US session.</li>
+    <li>Memes are thin markets. One wallet can move a meme more than any stock move can.</li>
+    <li>If GeckoTerminal can’t be reached, the table shows the last saved scores and says so.</li>
+    <li>Nothing here is financial advice. PROXY never trades for you.</li>
+   </ul>
+  </section>
+
+  <section id="faq" class="dsec"><div class="dh"><i>08</i><h2>FAQ</h2></div>
+   <div class="faq"><details><summary>Why is my favourite meme missing?<i></i></summary><p>Either it isn’t about a company with a tokenized stock on Solana, or it doesn’t have $25K of daily volume and $10K of liquidity right now. Memes over the bar show up on their own.</p></details><details><summary>Why are most scores low?<i></i></summary><p>Because memes mostly trade on their own news, and that is the honest picture. A score of 30 already means the meme moves with the stock more often than not.</p></details><details><summary>Does a lag mean I can front-run the meme?<i></i></summary><p>It means that over the last day the meme tended to answer its stock late. That can change any hour. Treat it as a pattern to watch, not a promise.</p></details><details><summary>Why does a score change overnight?<i></i></summary><p>The 24-hour window moves forward every 15 minutes. Old hours fall out and new ones come in, and outside US market hours the stock barely moves, so the meme’s noise weighs more.</p></details><details><summary>What does “paired in” mean?<i></i></summary><p>The meme trades against the stock token itself, not against SOL. Its dollar price moves with the stock automatically, so PROXY removes that part before scoring.</p></details><details><summary>Which stocks are covered?<i></i></summary><p>Every tokenized stock on Solana that has at least one meme over the volume bar. Tesla, Robinhood and Micron are on the watch list until a meme about them clears it.</p></details></div>
+  </section>
+
+  <section id="contract" class="dsec"><div class="dh"><i>09</i><h2>Contract</h2></div>
+   <div class="dcontract">
+    <div class="dca2" data-hca hidden><small>Contract address</small><div><code data-cafull></code><button type="button" data-copy aria-label="Copy contract address"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.6c0-.9-.7-1.6-1.6-1.6H3.6C2.7 2 2 2.7 2 3.6v5.3c0 .9.7 1.6 1.6 1.6h1.9"/></svg><span>Copy</span></button></div></div>
+    <p class="pre" data-ca-none>The contract address is published here and on the site at launch. Any other “$PROXY” is not this one.</p>
+    <div class="dlinks"><a href="https://pump.fun" data-buy data-needs-ca hidden target="_blank" rel="noopener">Buy on pump.fun <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a href="https://x.com" data-xlink hidden target="_blank" rel="noopener">PROXY on X <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a href="index.html">Live table <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+   </div>
+  </section>
+ </main>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="pairs.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>
