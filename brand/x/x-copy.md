@@ -4,7 +4,7 @@
 - Current: PROXY ($PROXY) – Trade the meme. Track the stock.
 - Alternatives: LAG ($LAG) – The meme is always late. · ECHO ($ECHO) – The stock moves. The meme echoes. · SHADOW ($SHADOW) – Every stock has one. · PEGGED ($PEGGED) – Which memes still track the stock.
 - Handles: @ProxyTerminal · @ProxyPairs · @ProxyScan · @TrackTheStock
-- Domains: proxyterminal.app · proxypairs.fun · proxyscan.app · tradeproxy.fun · trackthestock.com
+- Domain: proxyterminal.fun (bought, live on Vercel) · Website field: proxyterminal.fun
 - Display name: PROXY · Location: Solana
 
 ## Core line (not posted)
@@ -27,7 +27,7 @@ Nobody shows which meme really moves with its stock.
 
 PROXY does: every stock meme next to its tokenized stock, scored live. Who follows, who lags, who lost the link.
 
-Today's pairs: [länk]
+Today's pairs: proxyterminal.fun
 
 → Follow score: how closely the meme's hourly moves track the stock, 24h and 7 days
 → Lag: how many minutes late the meme answers
@@ -52,7 +52,7 @@ Stock memes, scored live.
 PROXY puts every meme about a real company next to its tokenized stock on Solana and shows which ones still track it.
 
 CA: [CA]
-Table: [länk]
+Table: proxyterminal.fun
 
 ### 2 · Day 1–2 – the lag (523)
 The lag is where it gets interesting.
@@ -67,7 +67,7 @@ How it works:
 The lag log lists every hour a stock moved 0.75% or more, and what its meme did next.
 
 Try it: open the lag log and pick a stock you trade.
-[länk]
+proxyterminal.fun
 
 ### 3 · Day 2–3 – milestone and narrative (476)
 [X] holders on $PROXY.
@@ -78,4 +78,4 @@ PROXY was built for traders who trade the meme but watch the stock. A high score
 
 No promises. Just the pairs, live.
 
-[länk]
+proxyterminal.fun
